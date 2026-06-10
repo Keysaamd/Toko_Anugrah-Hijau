@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Anugrah Hijau Florist & Nursery - POS Tanaman Hias</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <i class="fas fa-leaf" style="font-size: 48px; color:#2d6a4f;"></i>
+            <h2>Anugrah Hijau</h2>
+            <p>Florist & Nursery - POS Tanaman Hias</p>
+            
+            <input type="email" id="email" placeholder="Email" value="">
+            <input type="password" id="password" placeholder="Password" value="">
+            
+            <button onclick="login()">Masuk</button>
+            <div id="loginError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="appContainer" style="display:none;">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-seedling"></i> Anugrah Hijau</h2>
+                <p>Point of Sale</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="#" onclick="loadPage('dashboard')" id="navDashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#" onclick="loadPage('transaksi')" id="navTransaksi"><i class="fas fa-shopping-cart"></i> Transaksi</a>
+                <a href="#" onclick="loadPage('laporan')" id="navLaporan"><i class="fas fa-chart-line"></i> Laporan</a>
+                <a href="#" onclick="loadPage('produk')" id="navProduk" style="display:none;"><i class="fas fa-boxes"></i> Produk</a>
+                <a href="#" onclick="loadPage('kategori')" id="navKategori" style="display:none;"><i class="fas fa-tags"></i> Kategori</a>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="topbar">
+                <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="page-title" id="pageTitle">Dashboard</div>
+                <div class="user-info">
+                    <span id="userName" style="font-size:0.8rem; background:#e9ecef; padding:4px 12px; border-radius:20px;"></span>
+                    <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+                </div>
+            </div>
+            <div id="pageContent"></div>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/transaksi.js"></script>
+    <script src="js/laporan.js"></script>
+    <script src="js/produk.js"></script>
+    <script src="js/kategori.js"></script>
+</body>
+</html>
