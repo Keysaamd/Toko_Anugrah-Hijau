@@ -9,7 +9,7 @@ body {
     background: #f0f2f5;
 }
 
-/* Login - Simple Clean (sama dengan background web) */
+/* Login */
 .login-container {
     min-height: 100vh;
     display: flex;
@@ -89,7 +89,7 @@ body {
     margin-top: 10px;
 }
 
-/* Sidebar - Simple Modern */
+/* Sidebar */
 .sidebar {
     width: 260px;
     background: #1e3a2f;
@@ -229,52 +229,47 @@ body {
 /* Dashboard Cards */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 24px;
-    margin-bottom: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
 }
 
 .stat-card {
     background: white;
-    padding: 24px;
-    border-radius: 24px;
+    padding: 20px;
+    border-radius: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border: 1px solid #e9ecef;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     transition: transform 0.2s;
-    border: 1px solid #e9ecef;
 }
 
 .stat-card:hover {
     transform: translateY(-2px);
 }
 
-.stat-info h3 {
-    font-size: 0.85rem;
+.stat-card .stat-info h3 {
+    font-size: 0.75rem;
     color: #6c757d;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
-.stat-info p {
-    font-size: 1.5rem;
+.stat-card .stat-info p {
+    font-size: 1.3rem;
     font-weight: 700;
-    color: #2d6a4f;
+    color: #1e3a2f;
 }
 
 /* Welcome Card */
 .welcome-card {
     background: white;
-    border-radius: 24px;
+    border-radius: 20px;
     padding: 32px 24px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    transition: transform 0.2s;
     border: 1px solid #e9ecef;
-}
-
-.welcome-card:hover {
-    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .welcome-card i {
@@ -287,15 +282,12 @@ body {
     font-size: 1.2rem;
     color: #1e3a2f;
     margin-bottom: 8px;
-    font-weight: 600;
 }
 
 .welcome-card p {
     color: #6c757d;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     line-height: 1.6;
-    max-width: 500px;
-    margin: 0 auto;
 }
 
 /* Transaksi */
@@ -350,6 +342,7 @@ body {
     background: white;
 }
 
+/* Produk Grid */
 .produk-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -447,6 +440,7 @@ body {
     color: #1e3a2f;
 }
 
+/* Qty Control */
 .qty-control {
     display: flex;
     align-items: center;
@@ -479,6 +473,7 @@ body {
     font-size: 0.85rem;
 }
 
+/* Delete Button */
 .delete-btn {
     background: transparent;
     border: none;
@@ -495,6 +490,7 @@ body {
     color: #b91c1c;
 }
 
+/* Total Bayar */
 .total-bayar {
     text-align: right;
     margin: 16px 0 16px 0;
@@ -516,6 +512,7 @@ body {
     font-weight: 700;
 }
 
+/* Payment Section */
 .payment-section {
     margin-top: 8px;
 }
@@ -621,7 +618,6 @@ body {
     color: #1e3a2f;
 }
 
-/* Filter Area - Simple Modern */
 .filter-area {
     background: white;
     padding: 16px 20px;
@@ -632,7 +628,6 @@ body {
     flex-wrap: wrap;
     align-items: center;
     border: 1px solid #e9ecef;
-    box-shadow: none;
 }
 
 .filter-area span {
@@ -749,33 +744,7 @@ body {
     gap: 10px;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .sidebar-toggle {
-        display: block;
-    }
-    .sidebar {
-        transform: translateX(-100%);
-    }
-    .sidebar.open {
-        transform: translateX(0);
-    }
-    .main-content {
-        margin-left: 0;
-    }
-    .transaksi-wrapper {
-        flex-direction: column;
-    }
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-    .filter-area {
-        flex-direction: column;
-        align-items: stretch;
-    }
-}
-
-/* Kategori Chip Style */
+/* Kategori Chip */
 .kategori-chip {
     background: #f8f9fa;
     border: 1px solid #e9ecef;
@@ -798,15 +767,124 @@ body {
     border-color: #2d6a4f;
 }
 
-/* Modal input styling */
-#editModal input, #tambahModal input {
-    transition: all 0.2s;
-    background: #f8f9fa;
+/* Modal Tambah & Edit Produk - Tanpa Scroll Berlebih */
+#tambahModal > div,
+#editModal > div {
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+    padding: 16px 20px !important;
+    max-width: 420px !important;
 }
 
-#editModal input:focus, #tambahModal input:focus {
-    border-color: #2d6a4f;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
-    background: white;
+#tambahModal h3,
+#editModal h3 {
+    font-size: 1rem !important;
+    margin-bottom: 10px !important;
+}
+
+#tambahModal label,
+#editModal label {
+    font-size: 0.7rem !important;
+    margin-bottom: 3px !important;
+    font-weight: 500 !important;
+}
+
+#tambahModal input,
+#editModal input,
+#tambahModal select {
+    padding: 6px 10px !important;
+    font-size: 0.8rem !important;
+    margin-bottom: 6px !important;
+    border-radius: 8px !important;
+}
+
+#tambahModal .kategori-chip,
+#editModal .kategori-chip {
+    padding: 4px 10px !important;
+    font-size: 0.65rem !important;
+    border-radius: 14px !important;
+    margin-bottom: 4px !important;
+}
+
+#tambahModal .btn-primary,
+#editModal .btn-primary {
+    padding: 8px 16px !important;
+    font-size: 0.8rem !important;
+}
+
+#tambahModal button,
+#editModal button {
+    padding: 8px 16px !important;
+    font-size: 0.8rem !important;
+}
+
+#tambahModal .kategori-options,
+#editModal .kategori-options {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    margin-bottom: 6px !important;
+}
+
+#tambahModal .form-group,
+#editModal .form-group {
+    margin-bottom: 6px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar-toggle {
+        display: block;
+    }
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .sidebar-overlay.active {
+        display: block;
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 80px 15px 15px 15px;
+    }
+    .transaksi-wrapper {
+        flex-direction: column;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .filter-area {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .topbar {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .produk-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cart-table .product-name {
+        font-size: 0.75rem;
+    }
+    .payment-section input {
+        padding: 12px;
+    }
+    .btn-proses {
+        padding: 12px;
+    }
+    .qty-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 0.8rem;
+    }
+    .delete-btn {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+    }
 }

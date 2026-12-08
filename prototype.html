@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Anugrah Hijau Florist & Nursery - POS Tanaman Hias</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====== CSS SAMA SEPERTI SEBELUMNYA ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+        }
+
+        /* Login */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px 32px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9ecef;
+        }
+
+        .login-card h2 {
+            font-size: 1.5rem;
+            color: #1e3a2f;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .login-card p {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-bottom: 28px;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            background: #f8f9fa;
+            transition: all 0.2s;
+        }
+
+        .login-card input:focus {
+            border-color: #2d6a4f;
+            background: white;
+            outline: none;
+        }
+
+        .login-card button {
+            width: 100%;
+            padding: 12px;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .login-card button:hover {
+            background: #1e3a2f;
+        }
+
+        .error-msg {
+            color: #dc2626;
+            font-size: 0.7rem;
+            margin-top: 10px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #1e3a2f;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 28px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.65rem;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            margin: 4px 12px;
+            color: #e9ecef;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .sidebar-nav a i {
+            width: 22px;
+            font-size: 1rem;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 12px 24px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #e9ecef;
+        }
+
+        .page-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e3a2f;
+        }
+
+        .sidebar-toggle {
+            display: none;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #userName {
+            background: #e9ecef;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1e3a2f;
+            font-size: 0.85rem;
+            line-height: 1;
+        }
+
+        .logout-btn {
+            background: #e07c4c;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            line-height: 1;
+        }
+
+        .logout-btn:hover {
+            background: #c96a3e;
+        }
+
+        /* Dashboard Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-card .stat-info h3 {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-bottom: 6px;
+        }
+
+        .stat-card .stat-info p {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e3a2f;
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .welcome-card i {
+            font-size: 48px;
+            color: #2d6a4f;
+            margin-bottom: 16px;
+        }
+
+        .welcome-card h4 {
+            font-size: 1.2rem;
+            color: #1e3a2f;
+            margin-bottom: 8px;
+        }
+
+        .welcome-card p {
+            color: #6c757d;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Transaksi */
+        .transaksi-wrapper {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .produk-list,
+        .cart-area {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            flex: 2;
+            border: 1px solid #e9ecef;
+        }
+
+        .cart-area {
+            flex: 1.2;
+        }
+
+        .cart-area h3 {
+            font-size: 1rem;
+            color: #1e3a2f;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+            font-weight: 600;
+        }
+
+        .produk-list h3 {
+            font-size: 1rem;
+            color: #1e3a2f;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .search-produk {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            outline: none;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            transition: all 0.2s;
+        }
+
+        .search-produk:focus {
+            border-color: #2d6a4f;
+            background: white;
+        }
+
+        .produk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 16px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .produk-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .produk-card:hover {
+            transform: translateY(-2px);
+            border-color: #2d6a4f;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.1);
+        }
+
+        .produk-card i {
+            font-size: 32px;
+            color: #2d6a4f;
+            margin-bottom: 8px;
+        }
+
+        .produk-card h4 {
+            font-size: 0.8rem;
+            margin: 8px 0;
+            font-weight: 500;
+            color: #1e3a2f;
+            line-height: 1.3;
+            min-height: 36px;
+        }
+
+        .produk-card .harga {
+            color: #2d6a4f;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-add {
+            background: #f8f9fa;
+            color: #2d6a4f;
+            border: 1px solid #dee2e6;
+            padding: 6px 0;
+            border-radius: 30px;
+            width: 100%;
+            margin-top: 4px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-add:hover {
+            background: #2d6a4f;
+            color: white;
+            border-color: #2d6a4f;
+        }
+
+        /* Cart Table */
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-table th {
+            padding: 10px 8px;
+            text-align: left;
+            background: #f8f9fa;
+            font-weight: 500;
+            color: #6c757d;
+            font-size: 0.75rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .cart-table td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #f0e2d4;
+            vertical-align: middle;
+        }
+
+        .cart-table .product-name {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #1e3a2f;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #2d6a4f;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: #2d6a4f;
+            color: white;
+            border-color: #2d6a4f;
+        }
+
+        .qty-value {
+            min-width: 28px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: #dc2626;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .total-bayar {
+            text-align: right;
+            margin: 16px 0 16px 0;
+            padding-top: 12px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .total-bayar span {
+            background: transparent;
+            color: #1e3a2f;
+            padding: 0;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .total-bayar span span {
+            color: #2d6a4f;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .payment-section {
+            margin-top: 8px;
+        }
+
+        .payment-section label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #6c757d;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .payment-section input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            transition: 0.2s;
+            background: #f8f9fa;
+        }
+
+        .payment-section input:focus {
+            border-color: #2d6a4f;
+            background: white;
+            outline: none;
+        }
+
+        .kembalian-info {
+            background: #f8f9fa;
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin: 8px 0 16px 0;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .kembalian-info .success {
+            color: #166534;
+            font-weight: 500;
+        }
+
+        .kembalian-info .error {
+            color: #dc2626;
+            font-weight: 500;
+        }
+
+        .btn-proses {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-proses:hover {
+            background: #1e3a2f;
+        }
+
+        /* Laporan Table */
+        .laporan-table {
+            background: white;
+            overflow-x: auto;
+            padding: 0;
+            border-radius: 20px;
+            border: 1px solid #e9ecef;
+        }
+
+        .laporan-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .laporan-table th,
+        .produk-table th {
+            padding: 14px 12px;
+            text-align: left;
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.75rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .laporan-table th:last-child,
+        .produk-table th:last-child {
+            text-align: center;
+        }
+
+        .laporan-table td:last-child,
+        .produk-table td:last-child {
+            text-align: center;
+        }
+
+        .laporan-table td,
+        .produk-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #f0e2d4;
+            font-size: 0.8rem;
+            color: #1e3a2f;
+        }
+
+        .filter-area {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .filter-area span {
+            font-size: 0.8rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .filter-area input {
+            padding: 10px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            background: #f8f9fa;
+            transition: all 0.2s;
+        }
+
+        .filter-area input:focus {
+            border-color: #2d6a4f;
+            background: white;
+            outline: none;
+        }
+
+        .btn-filter {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+
+        .btn-filter:hover {
+            background: #1e3a2f;
+        }
+
+        .btn-pdf {
+            background: #dc2f02;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+
+        .btn-pdf:hover {
+            background: #bb2a02;
+        }
+
+        .btn-primary {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #1e3a2f;
+        }
+
+        .btn-detail,
+        .btn-edit {
+            background: transparent;
+            color: #2d6a4f;
+            border: 1px solid #2d6a4f;
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-right: 6px;
+        }
+
+        .btn-detail:hover,
+        .btn-edit:hover {
+            background: #2d6a4f;
+            color: white;
+        }
+
+        .btn-hapus {
+            background: transparent;
+            color: #dc2626;
+            border: 1px solid #dc2626;
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-hapus:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        .produk-manage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .kategori-chip {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #495057;
+        }
+
+        .kategori-chip:hover {
+            border-color: #2d6a4f;
+            background: #e8f5e9;
+        }
+
+        .kategori-chip.active {
+            background: #2d6a4f;
+            color: white;
+            border-color: #2d6a4f;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 80px 15px 15px 15px;
+            }
+
+            .transaksi-wrapper {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-area {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .topbar {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .produk-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cart-table .product-name {
+                font-size: 0.75rem;
+            }
+
+            .payment-section input {
+                padding: 12px;
+            }
+
+            .btn-proses {
+                padding: 12px;
+            }
+
+            .qty-btn {
+                width: 24px;
+                height: 24px;
+                font-size: 0.8rem;
+            }
+
+            .delete-btn {
+                padding: 4px 8px;
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <i class="fas fa-leaf" style="font-size: 48px; color:#2d6a4f;"></i>
+            <h2>Anugrah Hijau</h2>
+            <p>Florist & Nursery - POS Tanaman Hias</p>
+            <input type="email" id="email" placeholder="Email" value="admin@toko.com">
+            <input type="password" id="password" placeholder="Password" value="admin123">
+            <button onclick="doLogin()">Masuk</button>
+            <div id="loginError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="appContainer" style="display:none;">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-seedling"></i> Anugrah Hijau</h2>
+                <p>Point of Sale</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="#" onclick="changePage('dashboard')" id="navDashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#" onclick="changePage('penjualan')" id="navPenjualan"><i class="fas fa-shopping-cart"></i> Penjualan</a>
+                <a href="#" onclick="changePage('pembelian')" id="navPembelian"><i class="fas fa-truck"></i> Pembelian</a>
+                <a href="#" onclick="changePage('laporan')" id="navLaporan"><i class="fas fa-chart-line"></i> Laporan Keuangan</a>
+                <a href="#" onclick="changePage('produk')" id="navProduk"><i class="fas fa-boxes"></i> Produk</a>
+                <a href="#" onclick="changePage('kategori')" id="navKategori"><i class="fas fa-tags"></i> Kategori</a>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="topbar">
+                <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="page-title" id="pageTitle">Dashboard</div>
+                <div class="user-info">
+                    <span id="userName">Administrator</span>
+                    <button class="logout-btn" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+                </div>
+            </div>
+            <div id="pageContent"></div>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <script>
+        // ========== DATA STATIS ==========
+        let currentUser = { name: 'Administrator', level: 'admin' };
+        let currentPage = 'dashboard';
+        let produk = [
+            { id: 1, nama: "Aglaonema Red", harga_beli: 50000, harga_jual: 85000, stok: 20, kategori: "Tanaman Hias Daun" },
+            { id: 2, nama: "Aglaonema Silver", harga_beli: 45000, harga_jual: 75000, stok: 15, kategori: "Tanaman Hias Daun" },
+            { id: 3, nama: "Anthurium", harga_beli: 75000, harga_jual: 120000, stok: 10, kategori: "Tanaman Hias Bunga" },
+            { id: 4, nama: "Mokara", harga_beli: 35000, harga_jual: 65000, stok: 25, kategori: "Tanaman Hias Bunga" },
+            { id: 5, nama: "Lidah Buaya", harga_beli: 15000, harga_jual: 30000, stok: 30, kategori: "Tanaman Obat" },
+            { id: 6, nama: "Bibit Cabai Rawit", harga_beli: 5000, harga_jual: 10000, stok: 50, kategori: "Bibit" },
+            { id: 7, nama: "Pupuk NPK 500gr", harga_beli: 10000, harga_jual: 20000, stok: 40, kategori: "Pupuk & Perawatan" },
+            { id: 8, nama: "Bibit Paprika Merah", harga_beli: 5500, harga_jual: 7500, stok: 9, kategori: "Bibit" },
+            { id: 9, nama: "Mawar", harga_beli: 3000, harga_jual: 5000, stok: 10, kategori: "Tanaman Hias Bunga" }
+        ];
+
+        let kategori = [
+            { id: 1, nama: "Tanaman Hias Daun" },
+            { id: 2, nama: "Tanaman Hias Bunga" },
+            { id: 3, nama: "Tanaman Obat" },
+            { id: 4, nama: "Bibit" },
+            { id: 5, nama: "Pupuk & Perawatan" }
+        ];
+
+        let transaksi = [
+            { id: 1, tanggal: "2026-06-10T09:00:00", total_item: 2, total_harga: 190000, bayar: 200000, kembalian: 10000, detail: [{ nama_produk: "Anthurium", jumlah: 1, subtotal: 120000 }, { nama_produk: "Mokara", jumlah: 1, subtotal: 65000 }] },
+            { id: 2, tanggal: "2026-06-10T14:30:00", total_item: 1, total_harga: 27500, bayar: 30000, kembalian: 2500, detail: [{ nama_produk: "Bibit Paprika Merah", jumlah: 3, subtotal: 22500 }, { nama_produk: "Mawar", jumlah: 1, subtotal: 5000 }] }
+        ];
+
+        let pembelian = [
+            { id: 1, tanggal: "2026-06-16T10:00:00", total_item: 3, total_harga: 130000, supplier: "Supplier Top" },
+            { id: 2, tanggal: "2026-06-17T08:00:00", total_item: 2, total_harga: 18500, supplier: "CV Flora Indah" }
+        ];
+
+        let cart = [];
+        let cartBeli = [];
+
+        // ========== FUNGSI ==========
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID').format(angka);
+        }
+
+        function getToday() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        // ========== LOGIN ==========
+        function doLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (email === 'admin@toko.com' && password === 'admin123') {
+                currentUser = { name: 'Administrator', level: 'admin' };
+                startApp();
+            } else if (email === 'kasir@toko.com' && password === 'kasir123') {
+                currentUser = { name: 'Kasir', level: 'kasir' };
+                startApp();
+            } else {
+                document.getElementById('loginError').innerText = 'Email atau password salah!';
+            }
+        }
+
+        function startApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            document.getElementById('userName').innerText = currentUser.name;
+
+            if (currentUser.level === 'kasir') {
+                document.getElementById('navPembelian').style.display = 'none';
+                document.getElementById('navLaporan').style.display = 'none';
+                document.getElementById('navProduk').style.display = 'none';
+                document.getElementById('navKategori').style.display = 'none';
+            }
+
+            changePage('dashboard');
+        }
+
+        function doLogout() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('appContainer').style.display = 'none';
+            document.getElementById('email').value = 'admin@toko.com';
+            document.getElementById('password').value = 'admin123';
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+
+        // ========== CHANGE PAGE ==========
+        function changePage(page) {
+            document.querySelectorAll('.sidebar-nav a').forEach(link => link.classList.remove('active'));
+            currentPage = page;
+
+            switch (page) {
+                case 'dashboard':
+                    document.getElementById('navDashboard').classList.add('active');
+                    loadDashboard();
+                    break;
+                case 'penjualan':
+                    document.getElementById('navPenjualan').classList.add('active');
+                    loadPenjualan();
+                    break;
+                case 'pembelian':
+                    document.getElementById('navPembelian').classList.add('active');
+                    loadPembelian();
+                    break;
+                case 'laporan':
+                    document.getElementById('navLaporan').classList.add('active');
+                    loadLaporan();
+                    break;
+                case 'produk':
+                    document.getElementById('navProduk').classList.add('active');
+                    loadProduk();
+                    break;
+                case 'kategori':
+                    document.getElementById('navKategori').classList.add('active');
+                    loadKategori();
+                    break;
+            }
+            closeSidebar();
+        }
+
+        // ========== DASHBOARD ==========
+        function loadDashboard() {
+            document.getElementById('pageTitle').innerText = 'Dashboard';
+            const container = document.getElementById('pageContent');
+
+            const transaksiHariIni = transaksi.filter(t => t.tanggal.split('T')[0] === getToday());
+            const totalTransaksi = transaksiHariIni.length;
+            const totalPendapatan = transaksiHariIni.reduce((sum, t) => sum + t.total_harga, 0);
+            const totalPengeluaran = pembelian.reduce((sum, p) => sum + p.total_harga, 0);
+
+            let cards = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Produk</h3>
+                            <p>${produk.length}</p>
+                        </div>
+                        <i class="fas fa-boxes fa-2x" style="color:#2d6a4f;"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Transaksi Hari Ini</h3>
+                            <p>${totalTransaksi}</p>
+                        </div>
+                        <i class="fas fa-receipt fa-2x" style="color:#e07c4c;"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Pendapatan Hari Ini</h3>
+                            <p>Rp ${formatRupiah(totalPendapatan)}</p>
+                        </div>
+                        <i class="fas fa-money-bill-wave fa-2x" style="color:#2a9d8f;"></i>
+                    </div>
+            `;
+
+            if (currentUser.level === 'admin') {
+                cards += `
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Pengeluaran Hari Ini</h3>
+                            <p>Rp ${formatRupiah(totalPengeluaran)}</p>
+                        </div>
+                        <i class="fas fa-arrow-up fa-2x" style="color:#dc2626;"></i>
+                    </div>
+                `;
+            }
+
+            cards += `</div>`;
+
+            container.innerHTML = `
+                ${cards}
+                <div class="welcome-card">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Selamat Datang, ${currentUser.name}!</h4>
+                    <p>Selamat datang di Anugrah Hijau Florist & Nursery. <br> Sistem Point of Sale Tanaman Hias - Laporan mudah, transaksi cepat.</p>
+                </div>
+            `;
+        }
+
+        // ========== PENJUALAN ==========
+        function loadPenjualan() {
+            document.getElementById('pageTitle').innerText = 'Penjualan';
+            const container = document.getElementById('pageContent');
+
+            let produkHtml = '';
+            produk.forEach(p => {
+                produkHtml += `
+                    <div class="produk-card">
+                        <i class="fas fa-seedling" style="font-size:28px; color:#2d6a4f;"></i>
+                        <h4>${p.nama}</h4>
+                        <div class="harga">Rp ${formatRupiah(p.harga_jual)}</div>
+                        <span style="font-size:0.6rem; color:#6c757d;">Stok: ${p.stok}</span>
+                        <button class="btn-add" onclick="tambahKeCart(${p.id})">+ Tambah</button>
+                    </div>
+                `;
+            });
+
+            let cartHtml = '';
+            let totalCart = 0;
+            cart.forEach(item => {
+                const subtotal = item.harga * item.qty;
+                totalCart += subtotal;
+                cartHtml += `
+                    <tr>
+                        <td>${item.nama}</td>
+                        <td>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="ubahQtyCart(${item.id}, -1)">-</button>
+                                <span class="qty-value">${item.qty}</span>
+                                <button class="qty-btn" onclick="ubahQtyCart(${item.id}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td>Rp ${formatRupiah(subtotal)}</td>
+                        <td><button class="delete-btn" onclick="hapusCart(${item.id})"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="transaksi-wrapper">
+                    <div class="produk-list">
+                        <h3><i class="fas fa-leaf"></i> Daftar Tanaman</h3>
+                        <div style="display:flex; gap:10px; margin-bottom:15px;">
+                            <input type="text" id="searchProduk" class="search-produk" placeholder="🔍 Cari tanaman..." onkeyup="filterProduk()">
+                            <select id="filterKategori" class="search-produk" onchange="filterProduk()" style="flex:1;">
+                                <option value="">Semua Kategori</option>
+                                ${kategori.map(k => `<option value="${k.nama}">${k.nama}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="produk-grid" id="produkGrid">${produkHtml}</div>
+                    </div>
+                    <div class="cart-area">
+                        <h3><i class="fas fa-shopping-basket"></i> Keranjang</h3>
+                        <div class="cart-table-container">
+                            <table class="cart-table">
+                                <thead><tr><th>Produk</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+                                <tbody id="cartBody">${cartHtml || '<tr><td colspan="4" style="text-align:center; color:#6c757d;">Keranjang kosong</td></tr>'}</tbody>
+                            </table>
+                        </div>
+                        <div class="total-bayar"><span>Total: Rp <span id="cartTotal">${formatRupiah(totalCart)}</span></span></div>
+                        <div class="payment-section">
+                            <label>💵 Jumlah Bayar</label>
+                            <input type="number" id="bayarInput" placeholder="Nominal pembayaran" oninput="hitungKembalian()">
+                            <div id="kembalianInfo" class="kembalian-info"></div>
+                            <button class="btn-proses" onclick="prosesTransaksi()"><i class="fas fa-check-circle"></i> Proses Penjualan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterProduk() {
+            const search = document.getElementById('searchProduk').value.toLowerCase();
+            const kategoriFilter = document.getElementById('filterKategori').value;
+            const grid = document.getElementById('produkGrid');
+
+            let filtered = produk;
+            if (search) filtered = filtered.filter(p => p.nama.toLowerCase().includes(search));
+            if (kategoriFilter) filtered = filtered.filter(p => p.kategori === kategoriFilter);
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="produk-card">
+                    <i class="fas fa-seedling" style="font-size:28px; color:#2d6a4f;"></i>
+                    <h4>${p.nama}</h4>
+                    <div class="harga">Rp ${formatRupiah(p.harga_jual)}</div>
+                    <span style="font-size:0.6rem; color:#6c757d;">Stok: ${p.stok}</span>
+                    <button class="btn-add" onclick="tambahKeCart(${p.id})">+ Tambah</button>
+                </div>
+            `).join('');
+        }
+
+        function tambahKeCart(id) {
+            const product = produk.find(p => p.id === id);
+            const exist = cart.find(item => item.id === id);
+            if (exist) {
+                if (product.stok <= exist.qty) {
+                    alert('Stok tidak mencukupi!');
+                    return;
+                }
+                exist.qty++;
+            } else {
+                if (product.stok < 1) {
+                    alert('Stok habis!');
+                    return;
+                }
+                cart.push({ id: product.id, nama: product.nama, harga: product.harga_jual, qty: 1 });
+            }
+            renderCart();
+        }
+
+        function ubahQtyCart(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                const product = produk.find(p => p.id === id);
+                const newQty = item.qty + delta;
+                if (newQty < 0) {
+                    cart = cart.filter(i => i.id !== id);
+                    renderCart();
+                    return;
+                }
+                if (delta > 0 && product.stok < newQty) {
+                    alert('Stok tidak mencukupi!');
+                    return;
+                }
+                item.qty = newQty;
+                renderCart();
+            }
+        }
+
+        function hapusCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            renderCart();
+        }
+
+        function renderCart() {
+            const tbody = document.getElementById('cartBody');
+            const totalSpan = document.getElementById('cartTotal');
+            let total = 0;
+
+            if (!tbody) return;
+
+            if (cart.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#6c757d;">Keranjang kosong</td></tr>';
+                totalSpan.innerText = '0';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            cart.forEach(item => {
+                const subtotal = item.harga * item.qty;
+                total += subtotal;
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${item.nama}</td>
+                        <td>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="ubahQtyCart(${item.id}, -1)">-</button>
+                                <span class="qty-value">${item.qty}</span>
+                                <button class="qty-btn" onclick="ubahQtyCart(${item.id}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td>Rp ${formatRupiah(subtotal)}</td>
+                        <td><button class="delete-btn" onclick="hapusCart(${item.id})"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+
+            totalSpan.innerText = formatRupiah(total);
+            hitungKembalian();
+        }
+
+        function hitungKembalian() {
+            const total = cart.reduce((sum, item) => sum + (item.harga * item.qty), 0);
+            const bayar = parseInt(document.getElementById('bayarInput')?.value) || 0;
+            const kembali = bayar - total;
+            const info = document.getElementById('kembalianInfo');
+
+            if (info) {
+                if (kembali >= 0) {
+                    info.innerHTML = `<div style="color:#166534;">✅ Kembali: Rp ${formatRupiah(kembali)}</div>`;
+                } else {
+                    info.innerHTML = `<div style="color:#dc2626;">⚠️ Kurang: Rp ${formatRupiah(Math.abs(kembali))}</div>`;
+                }
+            }
+        }
+
+        function prosesTransaksi() {
+            if (cart.length === 0) {
+                alert('Keranjang kosong!');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.harga * item.qty), 0);
+            const bayar = parseInt(document.getElementById('bayarInput').value);
+
+            if (!bayar || bayar < total) {
+                alert('Pembayaran kurang!');
+                return;
+            }
+
+            const detail = cart.map(item => ({
+                nama_produk: item.nama,
+                jumlah: item.qty,
+                subtotal: item.harga * item.qty
+            }));
+
+            transaksi.push({
+                id: transaksi.length + 1,
+                tanggal: new Date().toISOString(),
+                total_item: cart.length,
+                total_harga: total,
+                bayar: bayar,
+                kembalian: bayar - total,
+                detail: detail
+            });
+
+            cart.forEach(item => {
+                const product = produk.find(p => p.id === item.id);
+                if (product) product.stok -= item.qty;
+            });
+
+            cart = [];
+            renderCart();
+            document.getElementById('bayarInput').value = '';
+            alert(`✅ Transaksi berhasil! Kembalian: Rp ${formatRupiah(bayar - total)}`);
+            loadPenjualan();
+        }
+
+        // ========== PEMBELIAN ==========
+        function loadPembelian() {
+            document.getElementById('pageTitle').innerText = 'Pembelian';
+            const container = document.getElementById('pageContent');
+
+            let produkHtml = '';
+            produk.forEach(p => {
+                produkHtml += `
+                    <div class="produk-card">
+                        <i class="fas fa-seedling" style="font-size:28px; color:#2d6a4f;"></i>
+                        <h4>${p.nama}</h4>
+                        <div class="harga">Rp ${formatRupiah(p.harga_beli)}</div>
+                        <button class="btn-add" onclick="tambahKeCartBeli(${p.id})">+ Tambah</button>
+                    </div>
+                `;
+            });
+
+            let cartBeliHtml = '';
+            let totalBeli = 0;
+            cartBeli.forEach(item => {
+                const subtotal = item.harga * item.qty;
+                totalBeli += subtotal;
+                cartBeliHtml += `
+                    <tr>
+                        <td>${item.nama}</td>
+                        <td>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="ubahQtyCartBeli(${item.id}, -1)">-</button>
+                                <span class="qty-value">${item.qty}</span>
+                                <button class="qty-btn" onclick="ubahQtyCartBeli(${item.id}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td>Rp ${formatRupiah(subtotal)}</td>
+                        <td><button class="delete-btn" onclick="hapusCartBeli(${item.id})"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+
+            let pembelianHtml = '';
+            pembelian.forEach(p => {
+                pembelianHtml += `
+                    <tr>
+                        <td>${p.id}</td>
+                        <td>${new Date(p.tanggal).toLocaleDateString('id-ID')}</td>
+                        <td>${p.supplier}</td>
+                        <td>${p.total_item}</td>
+                        <td>Rp ${formatRupiah(p.total_harga)}</td>
+                        <td><button class="btn-detail">Detail</button></td>
+                        <td><button class="btn-hapus">Hapus</button></td>
+                    </tr>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="transaksi-wrapper" style="margin-bottom:30px;">
+                    <div class="produk-list">
+                        <h3><i class="fas fa-leaf"></i> Daftar Produk</h3>
+                        <div style="display:flex; gap:10px; margin-bottom:15px;">
+                            <input type="text" id="searchProdukBeli" class="search-produk" placeholder="🔍 Cari produk..." onkeyup="filterProdukBeli()">
+                            <select id="filterKategoriBeli" class="search-produk" onchange="filterProdukBeli()" style="flex:1;">
+                                <option value="">Semua Kategori</option>
+                                ${kategori.map(k => `<option value="${k.nama}">${k.nama}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="produk-grid" id="produkGridBeli">${produkHtml}</div>
+                    </div>
+                    <div class="cart-area">
+                        <h3><i class="fas fa-shopping-basket"></i> Keranjang Pembelian</h3>
+                        <div style="margin-bottom:10px;">
+                            <label style="font-size:0.8rem; font-weight:500;">Pilih Supplier:</label>
+                            <select class="search-produk" style="margin-top:5px;">
+                                <option>UD Sumber Tani</option>
+                                <option>CV Flora Indah</option>
+                                <option>Tani Makmur</option>
+                            </select>
+                        </div>
+                        <div class="cart-table-container">
+                            <table class="cart-table">
+                                <thead><tr><th>Produk</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+                                <tbody id="cartBodyBeli">${cartBeliHtml || '<tr><td colspan="4" style="text-align:center; color:#6c757d;">Keranjang kosong</td></tr>'}</tbody>
+                            </table>
+                        </div>
+                        <div class="total-bayar"><span>Total: Rp <span id="cartTotalBeli">${formatRupiah(totalBeli)}</span></span></div>
+                        <button class="btn-proses" onclick="prosesPembelian()"><i class="fas fa-check-circle"></i> Proses Pembelian</button>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom:20px;"><i class="fas fa-truck"></i> Riwayat Pembelian</h3>
+                <div class="laporan-table">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Tanggal</th><th>Supplier</th><th>Total Item</th><th>Total Harga</th><th>Detail</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody>${pembelianHtml || '<tr><td colspan="7" style="text-align:center;">Belum ada pembelian</td></tr>'}</tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function filterProdukBeli() {
+            const search = document.getElementById('searchProdukBeli').value.toLowerCase();
+            const kategoriFilter = document.getElementById('filterKategoriBeli').value;
+            const grid = document.getElementById('produkGridBeli');
+
+            let filtered = produk;
+            if (search) filtered = filtered.filter(p => p.nama.toLowerCase().includes(search));
+            if (kategoriFilter) filtered = filtered.filter(p => p.kategori === kategoriFilter);
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="produk-card">
+                    <i class="fas fa-seedling" style="font-size:28px; color:#2d6a4f;"></i>
+                    <h4>${p.nama}</h4>
+                    <div class="harga">Rp ${formatRupiah(p.harga_beli)}</div>
+                    <button class="btn-add" onclick="tambahKeCartBeli(${p.id})">+ Tambah</button>
+                </div>
+            `).join('');
+        }
+
+        function tambahKeCartBeli(id) {
+            const product = produk.find(p => p.id === id);
+            const exist = cartBeli.find(item => item.id === id);
+            if (exist) {
+                exist.qty++;
+            } else {
+                cartBeli.push({ id: product.id, nama: product.nama, harga: product.harga_beli, qty: 1 });
+            }
+            renderCartBeli();
+        }
+
+        function ubahQtyCartBeli(id, delta) {
+            const item = cartBeli.find(i => i.id === id);
+            if (item) {
+                const newQty = item.qty + delta;
+                if (newQty < 0) {
+                    cartBeli = cartBeli.filter(i => i.id !== id);
+                    renderCartBeli();
+                    return;
+                }
+                item.qty = newQty;
+                renderCartBeli();
+            }
+        }
+
+        function hapusCartBeli(id) {
+            cartBeli = cartBeli.filter(i => i.id !== id);
+            renderCartBeli();
+        }
+
+        function renderCartBeli() {
+            const tbody = document.getElementById('cartBodyBeli');
+            const totalSpan = document.getElementById('cartTotalBeli');
+            let total = 0;
+
+            if (!tbody) return;
+
+            if (cartBeli.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#6c757d;">Keranjang kosong</td></tr>';
+                totalSpan.innerText = '0';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            cartBeli.forEach(item => {
+                const subtotal = item.harga * item.qty;
+                total += subtotal;
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${item.nama}</td>
+                        <td>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="ubahQtyCartBeli(${item.id}, -1)">-</button>
+                                <span class="qty-value">${item.qty}</span>
+                                <button class="qty-btn" onclick="ubahQtyCartBeli(${item.id}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td>Rp ${formatRupiah(subtotal)}</td>
+                        <td><button class="delete-btn" onclick="hapusCartBeli(${item.id})"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+
+            totalSpan.innerText = formatRupiah(total);
+        }
+
+        function prosesPembelian() {
+            if (cartBeli.length === 0) {
+                alert('Keranjang kosong!');
+                return;
+            }
+
+            const total = cartBeli.reduce((sum, item) => sum + (item.harga * item.qty), 0);
+            pembelian.push({
+                id: pembelian.length + 1,
+                tanggal: new Date().toISOString(),
+                total_item: cartBeli.length,
+                total_harga: total,
+                supplier: "UD Sumber Tani"
+            });
+
+            cartBeli.forEach(item => {
+                const product = produk.find(p => p.id === item.id);
+                if (product) product.stok += item.qty;
+            });
+
+            cartBeli = [];
+            renderCartBeli();
+            alert('✅ Pembelian berhasil! Stok bertambah.');
+            loadPembelian();
+        }
+
+        // ========== LAPORAN KEUANGAN ==========
+        function loadLaporan() {
+            document.getElementById('pageTitle').innerText = 'Laporan Keuangan';
+            const container = document.getElementById('pageContent');
+
+            const totalPemasukan = transaksi.reduce((sum, t) => sum + t.total_harga, 0);
+            const totalPengeluaran = pembelian.reduce((sum, p) => sum + p.total_harga, 0);
+            const saldo = totalPemasukan - totalPengeluaran;
+
+            let laporanHtml = '';
+            [...transaksi, ...pembelian.map(p => ({ ...p, jenis: 'Pembelian', pemasukan: 0, pengeluaran: p.total_harga, keterangan: `Pembelian #${p.id} - ${p.supplier}` }))]
+                .sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal))
+                .forEach(item => {
+                    const isPenjualan = item.detail !== undefined;
+                    laporanHtml += `
+                        <tr>
+                            <td>${new Date(item.tanggal).toLocaleDateString('id-ID')}</td>
+                            <td><span style="color:${isPenjualan ? '#2d6a4f' : '#e07c4c'}; font-weight:500;">${isPenjualan ? 'Penjualan' : 'Pembelian'}</span></td>
+                            <td>${isPenjualan ? `Penjualan #${item.id}` : `Pembelian #${item.id} - ${item.supplier}`}</td>
+                            <td style="text-align:right; color:#2d6a4f;">${isPenjualan ? 'Rp ' + formatRupiah(item.total_harga) : '-'}</td>
+                            <td style="text-align:right; color:#dc2626;">${isPenjualan ? '-' : 'Rp ' + formatRupiah(item.total_harga)}</td>
+                            <td style="text-align:right; font-weight:bold;">Rp ${formatRupiah(saldo)}</td>
+                            <td style="text-align:center;">${isPenjualan ? `<button class="btn-detail" onclick="cetakNota(${item.id})"><i class="fas fa-print"></i> Nota</button>` : '-'}</td>
+                        </tr>
+                    `;
+                });
+
+            container.innerHTML = `
+                <div class="filter-area">
+                    <span><i class="fas fa-calendar-alt"></i> Periode:</span>
+                    <input type="date" id="tglAwalLap">
+                    <span>s/d</span>
+                    <input type="date" id="tglAkhirLap">
+                    <button class="btn-filter" onclick="filterLaporanKeuangan()"><i class="fas fa-search"></i> Tampilkan</button>
+                    <button class="btn-pdf"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                    <span id="totalFilterInfoLap" style="font-weight:bold; margin-left:auto;">Saldo: Rp ${formatRupiah(saldo)}</span>
+                </div>
+                <div class="stats-grid" style="margin-bottom:20px;">
+                    <div class="stat-card">
+                        <div class="stat-info"><h3 style="color:#2d6a4f;">Total Pemasukan</h3><p style="color:#2d6a4f;">Rp ${formatRupiah(totalPemasukan)}</p></div>
+                        <i class="fas fa-arrow-down fa-2x" style="color:#2d6a4f;"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info"><h3 style="color:#dc2626;">Total Pengeluaran</h3><p style="color:#dc2626;">Rp ${formatRupiah(totalPengeluaran)}</p></div>
+                        <i class="fas fa-arrow-up fa-2x" style="color:#dc2626;"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info"><h3 style="color:#1e3a2f;">Saldo Akhir</h3><p style="color:#1e3a2f;">Rp ${formatRupiah(saldo)}</p></div>
+                        <i class="fas fa-wallet fa-2x" style="color:#1e3a2f;"></i>
+                    </div>
+                </div>
+                <div class="laporan-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Keterangan</th>
+                                <th style="text-align:right;">Pemasukan</th>
+                                <th style="text-align:right;">Pengeluaran</th>
+                                <th style="text-align:right;">Saldo</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>${laporanHtml || '<tr><td colspan="7" style="text-align:center;">Belum ada data</td></tr>'}</tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function filterLaporanKeuangan() {
+            alert('Filter laporan keuangan diterapkan');
+        }
+
+        function cetakNota(id) {
+            const tr = transaksi.find(t => t.id === id);
+            if (!tr) return;
+
+            const nota = `
+                <html>
+                <head>
+                    <title>Nota Anugrah Hijau</title>
+                    <style>
+                        body { font-family: 'Courier New', monospace; padding: 20px; }
+                        .nota { max-width: 320px; margin: auto; border: 1px solid #ccc; padding: 15px; border-radius: 16px; }
+                        @media print { body { margin: 0; padding: 0; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="nota">
+                        <center>
+                            <h3>🌿 Anugrah Hijau Florist</h3>
+                            <p>Tanaman Hias & Nursery</p>
+                            <hr>
+                        </center>
+                        <p><strong>ID:</strong> ${tr.id}<br>
+                        <strong>Tgl:</strong> ${new Date(tr.tanggal).toLocaleString()}</p>
+                        <hr>
+                        ${tr.detail.map(item => `
+                            <div style="display:flex; justify-content:space-between;">
+                                <span>${item.nama_produk} x ${item.jumlah}</span>
+                                <span>Rp ${formatRupiah(item.subtotal)}</span>
+                            </div>
+                        `).join('')}
+                        <hr>
+                        <div style="display:flex; justify-content:space-between;">
+                            <strong>Total</strong>
+                            <strong>Rp ${formatRupiah(tr.total_harga)}</strong>
+                        </div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <span>Bayar</span>
+                            <span>Rp ${formatRupiah(tr.bayar)}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <span>Kembali</span>
+                            <span>Rp ${formatRupiah(tr.kembalian)}</span>
+                        </div>
+                        <hr>
+                        <center>🌸 Terima kasih! 🌸</center>
+                    </div>
+                </body>
+                </html>
+            `;
+
+            const win = window.open();
+            win.document.write(nota);
+            win.document.close();
+            win.print();
+        }
+
+        // ========== PRODUK ==========
+        function loadProduk() {
+            document.getElementById('pageTitle').innerText = 'Kelola Produk';
+            const container = document.getElementById('pageContent');
+
+            let produkHtml = '';
+            produk.forEach(p => {
+                produkHtml += `
+                    <tr>
+                        <td>${p.id}</td>
+                        <td>${p.nama}</td>
+                        <td>${p.kategori}</td>
+                        <td>Rp ${formatRupiah(p.harga_beli)}</td>
+                        <td>Rp ${formatRupiah(p.harga_jual)}</td>
+                        <td>${p.stok}</td>
+                        <td>
+                            <button class="btn-edit" onclick="editProduk(${p.id})">Edit</button>
+                            <button class="btn-hapus" onclick="hapusProduk(${p.id})">Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            container.innerHTML = `
+                <div style="background:white; border-radius:20px; padding:20px; border:1px solid #e9ecef;">
+                    <div class="produk-manage-header">
+                        <h3><i class="fas fa-boxes"></i> Data Produk</h3>
+                        <button class="btn-primary" onclick="tambahProduk()"><i class="fas fa-plus"></i> Tambah Produk</button>
+                    </div>
+                    <div class="laporan-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama</th>
+                                    <th>Kategori</th>
+                                    <th>Harga Beli</th>
+                                    <th>Harga Jual</th>
+                                    <th>Stok</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>${produkHtml}</tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function tambahProduk() {
+            const nama = prompt('Nama produk:');
+            if (!nama) return;
+            const hargaBeli = parseInt(prompt('Harga beli:'));
+            if (isNaN(hargaBeli)) return;
+            const hargaJual = parseInt(prompt('Harga jual:'));
+            if (isNaN(hargaJual)) return;
+            const stok = parseInt(prompt('Stok:')) || 0;
+            const kategoriInput = prompt('Kategori:');
+
+            produk.push({
+                id: produk.length + 1,
+                nama: nama,
+                harga_beli: hargaBeli,
+                harga_jual: hargaJual,
+                stok: stok,
+                kategori: kategoriInput || 'Tanaman Hias'
+            });
+
+            loadProduk();
+        }
+
+        function editProduk(id) {
+            const p = produk.find(item => item.id === id);
+            if (!p) return;
+            const nama = prompt('Nama baru:', p.nama);
+            if (nama) p.nama = nama;
+            const hargaJual = parseInt(prompt('Harga jual baru:', p.harga_jual));
+            if (!isNaN(hargaJual)) p.harga_jual = hargaJual;
+            const stok = parseInt(prompt('Stok baru:', p.stok));
+            if (!isNaN(stok)) p.stok = stok;
+            loadProduk();
+        }
+
+        function hapusProduk(id) {
+            if (confirm('Yakin hapus produk ini?')) {
+                produk = produk.filter(p => p.id !== id);
+                loadProduk();
+            }
+        }
+
+        // ========== KATEGORI ==========
+        function loadKategori() {
+            document.getElementById('pageTitle').innerText = 'Kelola Kategori';
+            const container = document.getElementById('pageContent');
+
+            let kategoriHtml = '';
+            kategori.forEach(k => {
+                kategoriHtml += `
+                    <tr>
+                        <td>${k.id}</td>
+                        <td>${k.nama}</td>
+                        <td>
+                            <button class="btn-edit" onclick="editKategori(${k.id})">Edit</button>
+                            <button class="btn-hapus" onclick="hapusKategori(${k.id})">Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            container.innerHTML = `
+                <div style="background:white; border-radius:20px; padding:20px; border:1px solid #e9ecef;">
+                    <div class="produk-manage-header">
+                        <h3><i class="fas fa-tags"></i> Data Kategori</h3>
+                        <button class="btn-primary" onclick="tambahKategori()"><i class="fas fa-plus"></i> Tambah Kategori</button>
+                    </div>
+                    <div class="laporan-table">
+                        <table>
+                            <thead><tr><th>ID</th><th>Nama Kategori</th><th>Aksi</th></tr></thead>
+                            <tbody>${kategoriHtml}</tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function tambahKategori() {
+            const nama = prompt('Nama kategori:');
+            if (!nama) return;
+            kategori.push({ id: kategori.length + 1, nama: nama });
+            loadKategori();
+        }
+
+        function editKategori(id) {
+            const k = kategori.find(item => item.id === id);
+            if (!k) return;
+            const nama = prompt('Nama baru:', k.nama);
+            if (nama) k.nama = nama;
+            loadKategori();
+        }
+
+        function hapusKategori(id) {
+            if (confirm('Yakin hapus kategori ini?')) {
+                kategori = kategori.filter(k => k.id !== id);
+                loadKategori();
+            }
+        }
+    </script>
+</body>
+</html>

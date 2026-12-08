@@ -15,6 +15,23 @@ exports.getAllProduk = async (req, res) => {
     }
 };
 
+// GET produk by kategori
+exports.getProdukByKategori = async (req, res) => {
+    const { id_kategori } = req.params;
+    try {
+        const [produk] = await db.execute(`
+            SELECT p.*, k.nama_kategori 
+            FROM produk p 
+            LEFT JOIN kategori k ON p.id_kategori = k.id_kategori
+            WHERE p.id_kategori = ?
+            ORDER BY p.id_produk DESC
+        `, [id_kategori]);
+        res.json(produk);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
 // GET produk by id
 exports.getProdukById = async (req, res) => {
     try {
@@ -43,26 +60,11 @@ exports.createProduk = async (req, res) => {
 // PUT update produk
 exports.updateProduk = async (req, res) => {
     const { id_kategori, kode_produk, nama_produk, harga_beli, diskon, harga_jual, stok } = req.body;
-    const photo = req.file ? req.file.filename : null;
-
     try {
-        let query = `UPDATE produk SET id_kategori=?, kode_produk=?, nama_produk=?, harga_beli=?, diskon=?, harga_jual=?, stok=?`;
-        let params = [id_kategori, kode_produk, nama_produk, harga_beli, diskon || 0, harga_jual, stok || 0];
-
-        if (photo) {
-            const [old] = await db.execute('SELECT photo FROM produk WHERE id_produk = ?', [req.params.id]);
-            if (old[0]?.photo) {
-                const oldPath = `./uploads/produk/${old[0].photo}`;
-                if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
-            }
-            query += `, photo=?`;
-            params.push(photo);
-        }
-
-        query += ` WHERE id_produk = ?`;
-        params.push(req.params.id);
-
-        await db.execute(query, params);
+        await db.execute(
+            'UPDATE produk SET id_kategori=?, kode_produk=?, nama_produk=?, harga_beli=?, diskon=?, harga_jual=?, stok=? WHERE id_produk=?',
+            [id_kategori, kode_produk, nama_produk, harga_beli, diskon || 0, harga_jual, stok || 0, req.params.id]
+        );
         res.json({ message: 'Produk berhasil diupdate' });
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -85,6 +87,20 @@ exports.cariProduk = async (req, res) => {
     try {
         const [produk] = await db.execute(
             'SELECT id_produk, kode_produk, nama_produk, harga_jual, stok FROM produk WHERE kode_produk = ? OR nama_produk LIKE ? LIMIT 10',
+            [search, `%${search}%`]
+        );
+        res.json(produk);
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
+// CARI produk untuk pembelian (tampilkan harga_beli)
+exports.cariProdukPembelian = async (req, res) => {
+    const search = req.query.q;
+    try {
+        const [produk] = await db.execute(
+            'SELECT id_produk, kode_produk, nama_produk, harga_beli, stok FROM produk WHERE kode_produk = ? OR nama_produk LIKE ? LIMIT 10',
             [search, `%${search}%`]
         );
         res.json(produk);

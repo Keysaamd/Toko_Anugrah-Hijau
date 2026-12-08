@@ -15,10 +15,8 @@
             <i class="fas fa-leaf" style="font-size: 48px; color:#2d6a4f;"></i>
             <h2>Anugrah Hijau</h2>
             <p>Florist & Nursery - POS Tanaman Hias</p>
-            
             <input type="email" id="email" placeholder="Email" value="">
             <input type="password" id="password" placeholder="Password" value="">
-            
             <button onclick="login()">Masuk</button>
             <div id="loginError" class="error-msg"></div>
         </div>
@@ -33,8 +31,10 @@
             </div>
             <div class="sidebar-nav">
                 <a href="#" onclick="loadPage('dashboard')" id="navDashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-                <a href="#" onclick="loadPage('transaksi')" id="navTransaksi"><i class="fas fa-shopping-cart"></i> Transaksi</a>
-                <a href="#" onclick="loadPage('laporan')" id="navLaporan"><i class="fas fa-chart-line"></i> Laporan</a>
+                <a href="#" onclick="loadPage('transaksi')" id="navTransaksi"><i class="fas fa-shopping-cart"></i> Penjualan</a>
+                <a href="#" onclick="loadPage('pembelian')" id="navPembelian" style="display:none;"><i class="fas fa-truck"></i> Pembelian</a>
+                <a href="#" onclick="loadPage('laporan-transaksi')" id="navLaporanTransaksi" style="display:none;"><i class="fas fa-file-alt"></i> Laporan Transaksi</a>
+                <a href="#" onclick="loadPage('laporan')" id="navLaporan" style="display:none;"><i class="fas fa-chart-line"></i> Laporan Keuangan</a>
                 <a href="#" onclick="loadPage('produk')" id="navProduk" style="display:none;"><i class="fas fa-boxes"></i> Produk</a>
                 <a href="#" onclick="loadPage('kategori')" id="navKategori" style="display:none;"><i class="fas fa-tags"></i> Kategori</a>
             </div>
@@ -59,6 +59,7 @@
     <script src="js/auth.js"></script>
     <script src="js/dashboard.js"></script>
     <script src="js/transaksi.js"></script>
+    <script src="js/pembelian.js"></script>
     <script src="js/laporan.js"></script>
     <script src="js/produk.js"></script>
     <script src="js/kategori.js"></script>
