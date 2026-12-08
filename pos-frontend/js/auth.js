@@ -1,78 +1,60 @@
 
- // ==========================================
- // AUTHENTICATION DEMO - ANUGRAH FLORIST
- // MODE FRONTEND TANPA BACKEND
- // ==========================================
-
 const DEMO_TOKEN = 'anugrah-florist-demo-token';
 
-// ==========================================
-// PENGATURAN MENU BERDASARKAN LEVEL USER
-// ==========================================
-
-function setupUserMenu(user) {
-    const userName = document.getElementById('userName');
-
-    if (userName) {
-        userName.innerText = user.name || 'Pengguna';
+const DEMO_ACCOUNTS = [
+    {
+        email: 'admin@anugrahflorist.com',
+        password: 'admin123',
+        user: {
+            id: 1,
+            name: 'Administrator',
+            email: 'admin@anugrahflorist.com',
+            level: 'admin'
+        }
+    },
+    {
+        email: 'kasir@anugrahflorist.com',
+        password: 'kasir123',
+        user: {
+            id: 2,
+            name: 'Kasir',
+            email: 'kasir@anugrahflorist.com',
+            level: 'kasir'
+        }
     }
+];
 
-    const menuAdmin = [
-        'navProduk',
-        'navKategori',
-        'navPembelian'
-    ];
+// Mengatur sidebar berdasarkan role
+function setupUserMenu(user) {
+    const isAdmin = user.level === 'admin';
+    const isKasir = user.level === 'kasir';
 
-    const menuSemua = [
-        'navDashboard',
-        'navTransaksi',
-        'navLaporan'
-    ];
+    const menuSettings = {
+        navDashboard: true,
+        navTransaksi: true,
+        navPembelian: isAdmin,
+        navLaporanTransaksi: isKasir,
+        navLaporan: isAdmin,
+        navProduk: isAdmin,
+        navKategori: isAdmin
+    };
 
-    // Menu yang tersedia untuk semua pengguna
-    menuSemua.forEach(id => {
-        const menu = document.getElementById(id);
-        if (menu) menu.style.display = 'flex';
+    Object.entries(menuSettings).forEach(([id, visible]) => {
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.style.display = visible ? 'flex' : 'none';
+        }
     });
 
-    if (user.level === 'admin') {
-        // Admin dapat mengakses seluruh menu
-        menuAdmin.forEach(id => {
-            const menu = document.getElementById(id);
-            if (menu) menu.style.display = 'flex';
-        });
-
-        // Admin menggunakan laporan keuangan
-        const laporanTransaksi =
-            document.getElementById('navLaporanTransaksi');
-
-        if (laporanTransaksi) {
-            laporanTransaksi.style.display = 'none';
-        }
-
-    } else {
-        // Kasir tidak boleh melihat menu admin
-        menuAdmin.forEach(id => {
-            const menu = document.getElementById(id);
-            if (menu) menu.style.display = 'none';
-        });
-
-        // Kasir menggunakan laporan pendapatan
-        const laporanTransaksi =
-            document.getElementById('navLaporanTransaksi');
-
-        if (laporanTransaksi) {
-            laporanTransaksi.style.display = 'none';
-        }
-    }
+    document.getElementById('userName').textContent =
+        isAdmin ? 'Administrator' : 'Kasir';
 }
 
-
-// ==========================================
-// TAMPILKAN APLIKASI
-// ==========================================
-
+// Menampilkan aplikasi
 async function showApplication(user) {
+    currentUser = user;
+
     setupUserMenu(user);
 
     document.getElementById('loginPage').style.display = 'none';
@@ -81,128 +63,53 @@ async function showApplication(user) {
     await loadPage('dashboard');
 }
 
-
-// ==========================================
-// LOGIN DEMO TANPA BACKEND
-// ==========================================
-
+// Login
 async function login() {
-    const emailInput = document.getElementById('email');
-    const passwordInput = document.getElementById('password');
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
     const errorElement = document.getElementById('loginError');
 
-    const email = emailInput.value.trim().toLowerCase();
-    const password = passwordInput.value;
-
-    errorElement.innerText = '';
-
     if (!email || !password) {
-        errorElement.innerText = 'Email dan password wajib diisi!';
+        errorElement.textContent = 'Email dan password harus diisi!';
         return;
     }
 
-    // ======================================
-    // AKUN DEMO
-    // Ganti sesuai kebutuhan demonstrasi
-    // ======================================
+    const account = DEMO_ACCOUNTS.find(item =>
+        item.email === email && item.password === password
+    );
 
-    let user;
-
-    if (email === 'admin@gmail.com' && password === 'admin123') {
-        user = {
-            id: 1,
-            name: 'Administrator',
-            email: email,
-            level: 'admin'
-        };
-
-    } else if (email === 'kasir@gmail.com' && password === 'kasir123') {
-        user = {
-            id: 2,
-            name: 'Kasir',
-            email: email,
-            level: 'kasir'
-        };
-
-    } else {
-        errorElement.innerText =
-            'Email atau password tidak sesuai dengan akun demo!';
-
+    if (!account) {
+        errorElement.textContent = 'Email atau password salah!';
         return;
     }
 
-    try {
-        if (typeof updateAuthToken === 'function') {
-            updateAuthToken(DEMO_TOKEN, user);
-        } else {
-            localStorage.setItem('token', DEMO_TOKEN);
-            localStorage.setItem('user', JSON.stringify(user));
+    const user = { ...account.user };
 
-            if (typeof authToken !== 'undefined') {
-                authToken = DEMO_TOKEN;
-            }
+    localStorage.setItem('token', DEMO_TOKEN);
+    localStorage.setItem('currentUser', JSON.stringify(user));
 
-            if (typeof currentUser !== 'undefined') {
-                currentUser = user;
-            }
-        }
-
-        emailInput.value = '';
-        passwordInput.value = '';
-
-        await showApplication(user);
-
-    } catch (error) {
-        console.error('Login demo error:', error);
-
-        errorElement.innerText =
-            'Terjadi kesalahan saat membuka aplikasi.';
+    if (typeof authToken !== 'undefined') {
+        authToken = DEMO_TOKEN;
     }
+
+    document.getElementById('email').value = '';
+    document.getElementById('password').value = '';
+    errorElement.textContent = '';
+
+    await showApplication(user);
 }
 
-
-// ==========================================
-// LOGOUT
-// ==========================================
-
+// Logout
 function logout() {
     localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    localStorage.removeItem('currentUser');
+
+    currentUser = null;
 
     if (typeof authToken !== 'undefined') {
         authToken = null;
     }
 
-    if (typeof currentUser !== 'undefined') {
-        currentUser = {};
-    }
-
-    // Kosongkan menu admin dan kasir
-    const menuIds = [
-        'navDashboard',
-        'navTransaksi',
-        'navPembelian',
-        'navLaporan',
-        'navLaporanTransaksi',
-        'navProduk',
-        'navKategori'
-    ];
-
-    menuIds.forEach(id => {
-        const menu = document.getElementById(id);
-        if (menu) menu.style.display = 'none';
-    });
-
-    // Tampilkan halaman login
-    document.getElementById('loginPage').style.display = 'flex';
-    document.getElementById('appContainer').style.display = 'none';
-
-    // Kosongkan input login
-    document.getElementById('email').value = '';
-    document.getElementById('password').value = '';
-    document.getElementById('loginError').innerText = '';
-
-    // Kosongkan keranjang
     if (typeof cart !== 'undefined') {
         cart = [];
     }
@@ -211,159 +118,117 @@ function logout() {
         cartBeli = [];
     }
 
-    closeSidebar();
+    document.getElementById('appContainer').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+
+    document.getElementById('email').value = '';
+    document.getElementById('password').value = '';
+    document.getElementById('loginError').textContent = '';
+
+    if (typeof closeSidebar === 'function') {
+        closeSidebar();
+    }
 }
 
-
-// ==========================================
-// SIDEBAR
-// ==========================================
-
+// Sidebar
 function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
-    document.getElementById('sidebarOverlay').classList.toggle('active');
+    document.getElementById('sidebar').classList.toggle('active');
 }
 
 function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebarOverlay').classList.remove('active');
+    const sidebar = document.getElementById('sidebar');
+
+    if (sidebar) {
+        sidebar.classList.remove('active');
+    }
 }
 
-
-// ==========================================
-// NAVIGASI HALAMAN
-// ==========================================
-
+// Navigasi dan pembatasan akses
 async function loadPage(page) {
+    if (!currentUser) return;
 
-    // Pastikan pengguna sudah login
-    if (!currentUser || !currentUser.level) {
-        logout();
-        return;
-    }
+    const role = currentUser.level;
 
-    const level = currentUser.level;
-
-    // Halaman khusus admin
-    const halamanAdmin = [
+    const adminPages = [
         'pembelian',
+        'laporan',
         'produk',
         'kategori'
     ];
 
-    // Blokir kasir membuka halaman admin
-    if (level !== 'admin' && halamanAdmin.includes(page)) {
-        alert('Akses ditolak! Halaman ini hanya dapat diakses admin.');
+    if (role === 'kasir' && adminPages.includes(page)) {
+        alert('Halaman ini hanya dapat diakses oleh Admin.');
         await loadPage('dashboard');
         return;
     }
 
-    // Hilangkan status aktif dari semua menu
-    document.querySelectorAll('.sidebar-nav a').forEach(link => {
-        link.classList.remove('active');
-    });
+    if (role === 'admin' && page === 'laporan-transaksi') {
+        alert('Halaman ini khusus untuk Kasir.');
+        await loadPage('dashboard');
+        return;
+    }
 
-    try {
-        switch (page) {
+    switch (page) {
+        case 'dashboard':
+            await loadDashboard();
+            break;
 
-            case 'dashboard':
-                document.getElementById('navDashboard')?.classList.add('active');
-                await loadDashboard();
-                break;
+        case 'transaksi':
+            await loadTransaksi();
+            break;
 
+        case 'pembelian':
+            await loadPembelian();
+            break;
 
-            case 'transaksi':
-                document.getElementById('navTransaksi')?.classList.add('active');
-                document.getElementById('pageTitle').innerText = 'Penjualan';
-                await loadTransaksi();
-                break;
+        case 'laporan':
+            await loadLaporan();
+            break;
 
+        case 'laporan-transaksi':
+            await loadLaporanTransaksi();
+            break;
 
-            case 'pembelian':
-                document.getElementById('navPembelian')?.classList.add('active');
-                document.getElementById('pageTitle').innerText = 'Pembelian';
-                await loadPembelian();
-                break;
+        case 'produk':
+            await loadProduk();
+            break;
 
+        case 'kategori':
+            await loadKategori();
+            break;
 
-            case 'laporan':
-                document.getElementById('navLaporan')?.classList.add('active');
-                document.getElementById('pageTitle').innerText = 'Laporan Pendapatan';
-                await loadLaporan();
-                break;
-
-
-            case 'laporan-transaksi':
-                // Menu laporan transaksi lama tidak digunakan
-                // oleh kasir maupun admin dalam pengaturan ini.
-                alert('Menu laporan ini tidak tersedia.');
-                await loadPage('dashboard');
-                return;
-
-
-            case 'produk':
-                document.getElementById('navProduk')?.classList.add('active');
-                document.getElementById('pageTitle').innerText = 'Kelola Produk';
-                await loadProduk();
-                break;
-
-
-            case 'kategori':
-                document.getElementById('navKategori')?.classList.add('active');
-                document.getElementById('pageTitle').innerText = 'Kelola Kategori';
-                await loadKategori();
-                break;
-
-
-            default:
-                console.warn('Halaman tidak ditemukan:', page);
-                await loadDashboard();
-                break;
-        }
-
-    } catch (error) {
-        console.error('Gagal membuka halaman:', page, error);
+        default:
+            console.warn('Halaman tidak ditemukan:', page);
+            return;
     }
 
     closeSidebar();
 }
 
-
-// ==========================================
-// CEK SESI SAAT HALAMAN DIBUKA
-// ==========================================
-
+// Pulihkan sesi ketika halaman di-refresh
 document.addEventListener('DOMContentLoaded', async function () {
-    const savedToken = localStorage.getItem('token');
-    const savedUser = localStorage.getItem('user');
+    const token = localStorage.getItem('token');
+    const savedUser = localStorage.getItem('currentUser');
 
-    if (savedToken === DEMO_TOKEN && savedUser) {
+    if (token === DEMO_TOKEN && savedUser) {
         try {
             const user = JSON.parse(savedUser);
 
-            if (
-                user &&
-                (user.level === 'admin' || user.level === 'kasir')
-            ) {
+            if (user.level === 'admin' || user.level === 'kasir') {
                 if (typeof authToken !== 'undefined') {
-                    authToken = savedToken;
-                }
-
-                if (typeof currentUser !== 'undefined') {
-                    currentUser = user;
+                    authToken = DEMO_TOKEN;
                 }
 
                 await showApplication(user);
                 return;
             }
-
         } catch (error) {
-            console.error('Sesi demo tidak valid:', error);
+            console.error('Gagal memulihkan sesi:', error);
         }
     }
 
     localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    localStorage.removeItem('currentUser');
 
     document.getElementById('loginPage').style.display = 'flex';
     document.getElementById('appContainer').style.display = 'none';
